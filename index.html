@@ -367,8 +367,8 @@
 
   .map-grid{
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
   }
   .map-card{
     display: flex;
@@ -463,6 +463,10 @@
   }
 
   @media (max-width: 900px){
+    .map-grid{ grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 600px){
     .map-grid{ grid-template-columns: repeat(2, 1fr); }
   }
 
@@ -633,6 +637,13 @@
     </div>
 
     <div class="map-grid">
+      <div class="map-item">
+      <a class="map-card" href="img/stewart-pond-disc-golf.jpg" data-map>
+        <img src="img/stewart-pond-disc-golf-thumb.jpg" alt="Poster map of Stewart Pond Disc Golf Course in Eugene, Oregon. Aerial imagery shows 18 numbered holes with lettered tee positions and orange lines of play. The title and a scale bar sit on a green and orange border." width="640" height="480" loading="lazy">
+        <span class="map-label"><span class="map-title">Stewart Pond Disc Golf Course</span><span class="map-open">View map +</span></span>
+      </a>
+        <div class="map-detail"><span class="dlg-title">Stewart Pond Disc Golf Course</span><p>A poster-sized reference map of Stewart Pond Disc Golf Course in Eugene, Oregon, on BLM land. It shows hole numbers, lettered tee positions, and lines of play over aerial imagery, with elevation contours. Made for the final project in my cartography course at Oregon State. It is my first reference map.</p></div>
+      </div>
       <div class="map-item">
       <a class="map-card" href="img/hot-springs-cascades.jpg" data-map>
         <img src="img/hot-springs-cascades-thumb.jpg" alt="Map of hot springs in Oregon's Cascade ecoregion, showing national forests, highways, and nearby cities from Portland to the California border." width="640" height="480" loading="lazy">
