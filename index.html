@@ -10,19 +10,22 @@
 <meta property="og:title" content="Zachary Perna, Field GIS &amp; Natural Resources">
 <meta property="og:description" content="Urban forestry, field GIS, and cartography from Eugene, Oregon.">
 <meta property="og:image" content="https://zperna.github.io/img/canopy-height-ocf.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2338472F%27/%3E%3Cpath d=%27M16 5 L25 21 H18 V27 H14 V21 H7 Z%27 fill=%27%23E4DCC8%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2343462F%27/%3E%3Cpath d=%27M16 5 L25 21 H18 V27 H14 V21 H7 Z%27 fill=%27%23F3EBDA%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Archivo:wght@400;500;600&family=M+PLUS+1+Code:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper: #E4DCC8;
-    --paper-dark: #C9BEA0;
-    --ink: #23261F;
-    --moss: #38472F;
-    --moss-light: #4F6140;
-    --flag: #F2600C;
-    --bark: #6B4F35;
-    --line: rgba(35,38,31,0.18);
+    /* Kariyasu / Rikyu palette: grass yellow #DCCB7A, Rikyu grey #878A74, silk white #F3EBDA.
+       The darker tones below are shades of Rikyu grey and grass yellow, used for text. */
+    --paper: #F3EBDA;
+    --paper-dark: #DCCB7A;
+    --grey: #878A74;
+    --ink: #26281E;
+    --moss: #43462F;
+    --moss-light: #5B5E46;
+    --flag: #6F5B0C;
+    --bark: #4E513B;
+    --line: rgba(135,138,116,0.7);
   }
 
   *{ box-sizing: border-box; }
@@ -36,6 +39,7 @@
     font-family: 'Archivo', sans-serif;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection{ background: var(--flag); color: var(--paper); }
@@ -54,7 +58,7 @@
     width: 100%;
     height: 100%;
     z-index: 0;
-    opacity: 0.35;
+    opacity: 0.75;
   }
 
   header{
@@ -102,8 +106,40 @@
   .hero{
     position: relative;
     overflow: hidden;
-    padding: 96px 0 84px;
+    padding: 120px 0 128px;
     border-bottom: 1px solid var(--line);
+    background-image: linear-gradient(115deg, rgba(220,203,122,0) 0%, rgba(220,203,122,0.26) 50%, rgba(220,203,122,0) 100%);
+    background-size: 220% 220%;
+    animation: drift 60s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    from{ background-position: 0% 50%; }
+    to{ background-position: 100% 50%; }
+  }
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero-fig{
+    margin: 0 0 0 auto;
+    width: min(100%, 420px);
+    transform: translateY(44px);
+  }
+  .hero-fig img{
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--paper-dark);
+    border: 1px solid var(--line);
+    box-shadow: 0 22px 34px -24px rgba(38,40,30,0.5);
+  }
+  .hero-fig figcaption{
+    margin-top: 10px;
+    font-family: 'M PLUS 1 Code', monospace;
+    font-size: 0.7rem;
+    color: var(--bark);
   }
   .hero-inner{ position: relative; z-index: 1; }
   .eyebrow{
@@ -140,7 +176,7 @@
   .hero-sub{
     max-width: 52ch;
     font-size: 1.08rem;
-    color: #3a3d33;
+    color: #3A3C2D;
     margin-bottom: 34px;
   }
   .hero-meta{
@@ -159,13 +195,14 @@
     background: rgba(255,255,255,0.25);
   }
 
-  section{ padding: 76px 0; }
+  section{ padding: 108px 0; }
   .section-head{
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 56px;
     border-bottom: 1px solid var(--line);
     padding-bottom: 18px;
   }
@@ -187,7 +224,7 @@
   .about-grid{
     display: grid;
     grid-template-columns: 1.3fr 1fr;
-    gap: 48px;
+    gap: 72px;
   }
   .about-grid p{ margin: 0 0 16px; max-width: 58ch; }
   .credentials{
@@ -202,8 +239,10 @@
   .tags{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 26px;
+    gap: 40px 36px;
+    align-items: start;
   }
+  .tags .tag:nth-child(even){ margin-top: 40px; }
   .tag{
     position: relative;
     background: var(--paper-dark);
@@ -214,7 +253,7 @@
   }
   .tag:hover{
     transform: translateY(-4px) rotate(-0.4deg);
-    box-shadow: 0 14px 26px -14px rgba(35,38,31,0.4);
+    box-shadow: 0 14px 26px -14px rgba(38,40,30,0.4);
   }
   .tag::before{
     content: "";
@@ -250,7 +289,7 @@
   .tag p{
     margin: 0 0 16px;
     font-size: 0.95rem;
-    color: #3a3d33;
+    color: #3A3C2D;
   }
   .tag-meta{
     display: flex;
@@ -284,6 +323,16 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+  }
+  .belt-group{ margin-bottom: 34px; }
+  .belt-group h3{
+    margin: 0 0 12px;
+    font-family: 'M PLUS 1 Code', monospace;
+    font-weight: 400;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bark);
   }
   .belt span{
     font-family: 'M PLUS 1 Code', monospace;
@@ -350,7 +399,7 @@
   .plate-cap p{
     margin: 0 0 10px;
     font-size: 0.92rem;
-    color: #3a3d33;
+    color: #3A3C2D;
     max-width: 62ch;
   }
   .plate-links{
@@ -432,7 +481,7 @@
     color: var(--ink);
     overflow: auto;
   }
-  dialog.map-dialog::backdrop{ background: rgba(35,38,31,0.78); }
+  dialog.map-dialog::backdrop{ background: rgba(38,40,30,0.78); }
   .map-dialog .dlg-img{
     display: block;
     max-width: 100%;
@@ -462,7 +511,21 @@
     font-size: 0.76rem;
   }
 
+  .js .reveal{
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
+  }
+  .js .reveal.in{ opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .hero{ animation: none; }
+    .js .reveal{ opacity: 1; transform: none; transition: none; }
+  }
+
   @media (max-width: 900px){
+    .hero-grid{ grid-template-columns: 1fr; gap: 40px; }
+    .hero-fig{ transform: none; margin: 0; width: min(100%, 380px); }
     .map-grid{ grid-template-columns: repeat(3, 1fr); }
   }
 
@@ -472,12 +535,16 @@
 
   @media (max-width: 760px){
     html{ scroll-padding-top: 118px; }
+    section{ padding: 76px 0; }
+    .hero{ padding: 84px 0 76px; }
+    .tags .tag:nth-child(even){ margin-top: 0; }
     .about-grid{ grid-template-columns: 1fr; }
     .tags{ grid-template-columns: 1fr; }
     nav ul{ gap: 8px 16px; flex-wrap: wrap; }
     .nav-inner{ flex-direction: column; gap: 10px; align-items: flex-start; }
   }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -498,7 +565,7 @@
 
 <section class="hero">
   <svg class="contours" viewBox="0 0 1080 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#6B4F35" stroke-width="1">
+    <g fill="none" stroke="#878A74" stroke-width="1">
       <path d="M-40 60 C 180 10, 320 110, 520 70 S 900 10, 1120 90" opacity="0.5"/>
       <path d="M-40 110 C 200 60, 300 160, 540 120 S 880 60, 1120 140" opacity="0.45"/>
       <path d="M-40 160 C 220 100, 340 210, 560 170 S 860 110, 1120 190" opacity="0.4"/>
@@ -509,7 +576,8 @@
       <path d="M-40 410 C 320 350, 440 460, 660 420 S 760 360, 1120 440" opacity="0.15"/>
     </g>
   </svg>
-  <div class="wrap hero-inner">
+  <div class="wrap hero-inner hero-grid">
+    <div class="hero-text">
     <div class="eyebrow">Eugene, Oregon &nbsp;·&nbsp; Field &amp; Desk</div>
     <h1>Connecting community to canopy..</h1>
     <p class="hero-sub">I'm Zachary. I'm an urban forestry professional and student of Natural Resource Management. I bring field expertise to spatial analysis: canopy surveys, disease mapping, terrain data, and GIS work. I hope to use these tools to connect communities to their landscapes. Based in the Willamette Valley.</p>
@@ -518,13 +586,18 @@
       <span class="stamp">B.S. Natural Resources, OSU, June 2027</span>
       <span class="stamp">GIS Certificate, Lane CC</span>
     </div>
+    </div>
+    <figure class="hero-fig">
+      <img src="img/hero-climbing.jpg" alt="An arborist in an orange shirt and climbing helmet, roped into the canopy of a large tree, with rooftops and farm fields far below." width="1200" height="1500">
+      <figcaption>Working in the canopy</figcaption>
+    </figure>
   </div>
 </section>
 
 <section id="about">
-  <div class="wrap about-grid">
+  <div class="wrap about-grid reveal">
     <div>
-      <div class="section-head" style="border:none; padding-bottom:0; margin-bottom:22px;">
+      <div class="section-head reveal" style="border:none; padding-bottom:0; margin-bottom:22px;">
         <h2>About</h2>
       </div>
       <p>I climb trees and help manage Eugene's urban canopy for a living. I'm in pursuit of higher education at Oregon State University studying Natural Resources and Geography. My GIS work begins with questions from the field. Where is root disease spreading? Where is canopy cover missing in communities that need it most? I use GIS as a tool to answer these questions, but my work starts in the field, primarily within the urban canopy and wildland interface.</p>
@@ -542,15 +615,15 @@
   </div>
 </section>
 
-<section id="work" style="background: rgba(107,79,53,0.06); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+<section id="work" style="background: rgba(220,203,122,0.3); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <h2>Selected work</h2>
     
     </div>
     <div class="tags">
 
-      <div class="tag">
+      <div class="tag reveal">
         <div class="tag-row">
         </div>
         <h3>ProjectHailshade</h3>
@@ -565,7 +638,7 @@
         </div>
       </div>
 
-      <div class="tag">
+      <div class="tag reveal">
         <div class="tag-row">
         </div>
         <h3>Tree Pathogen Spread Model</h3>
@@ -576,11 +649,12 @@
           <span class="pill">Prototype</span>
         </div>
         <div class="tag-links">
+          <a href="https://zperna.github.io/PathogenSpread/" target="_blank" rel="noopener">Webmap ↗</a>
           <a href="https://github.com/zperna/PathogenSpread" target="_blank" rel="noopener">Code ↗</a>
         </div>
       </div>
 
-      <div class="tag">
+      <div class="tag reveal">
         <div class="tag-row">
         </div>
         <h3>Holistic Tree Removal &amp; Replacement</h3>
@@ -595,7 +669,7 @@
         </div>
       </div>
 
-      <div class="tag">
+      <div class="tag reveal">
         <div class="tag-row">
         </div>
         <h3>Lichen Canopy &amp; Air Quality Survey</h3>
@@ -610,7 +684,7 @@
         </div>
       </div>
 
-      <div class="tag">
+      <div class="tag reveal">
         <div class="tag-row">
         </div>
         <h3>Oak Root Disease &amp; Mediterranean Oak Borer</h3>
@@ -631,12 +705,12 @@
 
 <section id="cartography">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <h2>Cartography</h2>
       <span class="section-tag">maps I've drawn · tap to enlarge</span>
     </div>
 
-    <div class="map-grid">
+    <div class="map-grid reveal">
       <div class="map-item">
       <a class="map-card" href="img/stewart-pond-disc-golf.jpg" data-map>
         <img src="img/stewart-pond-disc-golf-thumb.jpg" alt="Poster map of Stewart Pond Disc Golf Course in Eugene, Oregon. Aerial imagery shows 18 numbered holes with lettered tee positions and orange lines of play. The title and a scale bar sit on a green and orange border." width="640" height="480" loading="lazy">
@@ -690,34 +764,52 @@
 
 <section id="skills">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <h2>Toolkit</h2>
       
     </div>
-    <div class="belt">
-      <span>Tree Risk Assessment</span>
-      <span>Field Data Collection</span>
-      <span>QGIS</span>
-      <span>ArcGIS Pro</span>
-      <span>GeoPandas</span>
-      <span>Rasterio</span>
-      <span>Python</span>
-      <span>ArcPy</span>
-      <span>Git / GitHub</span>
-      <span>LiDAR Processing</span>
-      <span>AI For Geospatial Workflows</span> 
-      <span>Communication</span>
-      <span>Consensus Building</span>
-      <span>Critical Thinking</span>
-      <span>Beginner's Mind</span>
-      <span>Systems Thinking</span>
+    <div class="belt-group reveal">
+      <h3>Field</h3>
+      <div class="belt">
+        <span>Tree Risk Assessment</span>
+        <span>Field Data Collection</span>
+        <span>LiDAR Processing</span>
+      </div>
+    </div>
+    <div class="belt-group reveal">
+      <h3>GIS</h3>
+      <div class="belt">
+        <span>ArcGIS Pro</span>
+        <span>QGIS</span>
+      </div>
+    </div>
+    <div class="belt-group reveal">
+      <h3>Code and automation</h3>
+      <div class="belt">
+        <span>Python</span>
+        <span>ArcPy</span>
+        <span>GeoPandas</span>
+        <span>Rasterio</span>
+        <span>Git / GitHub</span>
+        <span>AI For Geospatial Workflows</span>
+      </div>
+    </div>
+    <div class="belt-group reveal">
+      <h3>Ways of working</h3>
+      <div class="belt">
+        <span>Communication</span>
+        <span>Consensus Building</span>
+        <span>Critical Thinking</span>
+        <span>Beginner's Mind</span>
+        <span>Systems Thinking</span>
+      </div>
     </div>
   </div>
 </section>
 
 <footer id="contact">
   <div class="wrap">
-    <div class="foot-inner">
+    <div class="foot-inner reveal">
       <div>
         <h2>Contact Me</h2>
         <div class="foot-links">
@@ -760,6 +852,21 @@
   closeBtn.addEventListener('click', function(){ dlg.close(); });
   dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function(){ img.removeAttribute('src'); });
+})();
+</script>
+<script>
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+  items.forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
