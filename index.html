@@ -325,13 +325,12 @@
     gap: 10px;
   }
   .band{ margin: 88px 0 0; }
-  .band img{
+  .band-img img{
     display: block;
     width: 100%;
     height: auto;
-    background: var(--paper-dark);
-    border: 1px solid var(--line);
-    box-shadow: 0 22px 34px -26px rgba(38,40,30,0.5);
+    filter: grayscale(1) contrast(0.9) brightness(1.12);
+    mix-blend-mode: multiply;
   }
   .band figcaption{
     margin-top: 10px;
@@ -605,7 +604,6 @@
     </div>
     <figure class="hero-fig">
       <img src="img/hero-climbing.jpg" alt="An arborist in an orange shirt and climbing helmet looks back at the camera from a branch high in a tree, with a chainsaw at his side and rooftops and fields far below." width="1200" height="1500">
-      <figcaption>Working in the canopy</figcaption>
     </figure>
   </div>
 </section>
@@ -631,8 +629,9 @@
   </div>
   <div class="wrap">
     <figure class="band reveal">
-      <img src="img/climbing-bw.jpg" alt="Black and white photo of an arborist in a climbing helmet standing against the trunk of a large conifer, tied in with a rope, with forest below." width="1600" height="900" loading="lazy">
-      <figcaption>Tied in, mid-climb</figcaption>
+      <div class="band-img">
+        <img src="img/climbing-bw.jpg" alt="Black and white photo of an arborist in a climbing helmet standing against the trunk of a large conifer, tied in with a rope, with forest below." width="1600" height="900" loading="lazy">
+      </div>
     </figure>
   </div>
 </section>
